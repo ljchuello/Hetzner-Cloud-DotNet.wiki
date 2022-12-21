@@ -1,1 +1,1 @@
-Made with ❤️ for the 🌎
+Made with ❤️ in LATAM for the 🌎
