@@ -1,6 +1,6 @@
 This library allows you to manage all the resources in Hetzner Cloud, this library is developed for all those who want to automate processes on a personal or professional level, or simply for hobbyists who want to play with it.
 
-## **Getting started**
+# **Getting started**
 The first thing to do is to install the library via [NuGet Package](https://www.nuget.org/packages/HetznerCloudApiDotNet/)
 
 ```
@@ -14,7 +14,7 @@ After installing the package, before making any API calls, you must set the gene
 HetznerDotNet.ApiCore.ApiToken = "UltraPrivateSecretKeyHetzner";
 ```
 
-## Example
+# Example
 
 Once the API key is assigned, you can start making API calls (you only need to set the API key once) as per your need.
 
