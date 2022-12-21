@@ -1,1 +1,1 @@
-Made with ❤️ sad for the 🌎
+Made with ❤️ for the 🌎
