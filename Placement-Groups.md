@@ -40,3 +40,29 @@ HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.Placem
 // Delete
 await HetznerDotNet.Api.PlacementGroup.Delete(placementGroup);
 ```
+
+## Add a Server to a Placement Group
+Adds a Server to a Placement Group.
+```csharp
+// Get the Placement Group
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Get(123);
+
+// Get the server
+HetznerDotNet.Api.Server server = await HetznerDotNet.Api.Server.Get(123);
+
+// Add to Placement Group
+await HetznerDotNet.Api.PlacementGroup.Action.AddToPlacementGroup(placementGroup, server);
+```
+
+## Remove from Placement Group
+Removes a Server from a Placement Group.
+```csharp
+// Get the Placement Group
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Get(123);
+
+// Get the server
+HetznerDotNet.Api.Server server = await HetznerDotNet.Api.Server.Get(123);
+
+// Remove from Placement Group
+await HetznerDotNet.Api.PlacementGroup.Action.RemoveFromPlacementGroup(placementGroup, server);
+```
