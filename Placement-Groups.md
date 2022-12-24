@@ -1,0 +1,21 @@
+Placement groups are used to influence the location of interdependent virtual servers in our data centers. The distribution of the different instances within a group is based on a pattern specified in the type. By enforcing certain rules on the placement of instances within our infrastructure, availability can be influenced in a way that fits your needs best.
+
+## Get all PlacementGroups
+Returns all PlacementGroup objects.
+```csharp
+List<HetznerDotNet.Api.PlacementGroup> listPlacementGroup = await HetznerDotNet.Api.PlacementGroup.Get();
+```
+
+## Get a PlacementGroup
+Gets a specific PlacementGroup object.
+```csharp
+long id = 1234;
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Get(id);
+```
+
+## Create a PlacementGroup
+Creates a new PlacementGroup.
+```csharp
+string des = "my placement group";
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Create(des);
+```
