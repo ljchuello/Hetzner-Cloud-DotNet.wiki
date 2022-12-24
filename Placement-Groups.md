@@ -19,3 +19,24 @@ Creates a new PlacementGroup.
 string des = "my placement group";
 HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Create(des);
 ```
+
+## Update a PlacementGroup
+```csharp
+// To update, we first get a PlacementGroup
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Get(123);
+
+// We change the description
+placementGroup.Name = "new name";
+
+// Update
+await HetznerDotNet.Api.PlacementGroup.Update(placementGroup);
+```
+
+## Delete a PlacementGroup
+```csharp
+// To delete, we first get a PlacementGroup
+HetznerDotNet.Api.PlacementGroup placementGroup = await HetznerDotNet.Api.PlacementGroup.Get(123);
+
+// Delete
+await HetznerDotNet.Api.PlacementGroup.Delete(placementGroup);
+```
