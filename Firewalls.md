@@ -29,12 +29,22 @@ Note that when updating labels, the Firewall's current set of labels will be rep
 Note: if the Firewall object changes during the request, the response will be a “conflict” error.
 
 ```csharp
-// We get the object
+// Get the object
 HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647235);
 
-// We change the name
+// Change the name
 firewall.Name = "New name";
 
-// We update
+// Update
 firewall = await HetznerDotNet.Api.Firewall.Update(firewall);
+```
+
+## Delete a Firewall
+Deletes a Firewall.
+```csharp
+// Get the object
+HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647235);
+
+// Delete
+await HetznerDotNet.Api.Firewall.Delete(firewall);
 ```
