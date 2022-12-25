@@ -112,3 +112,29 @@ listRules.Add(new HetznerDotNet.Api.Firewall.Rule()
 // Set rules
 await HetznerDotNet.Api.Firewall.Rule.SetRules(firewall, listRules);
 ```
+
+## Associate firewall to a server
+This function assigns a firewall to a server
+```csharp
+// Get firewall
+HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647249);
+
+// ServID to which the firewall is to be assigned
+long serverId = 26839334;
+
+// Apply to resources
+await HetznerDotNet.Api.Firewall.Targe.Add(firewall, serverId);
+```
+
+## Disassociate firewall from a server
+This function will dissociate a firewall from a server
+```csharp
+// Get firewall
+HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647249);
+
+// ServID to which the firewall is to be assigned
+long serverId = 26839334;
+
+// Apply to resources
+await HetznerDotNet.Api.Firewall.Targe.Remove(firewall, serverId);
+```
