@@ -44,8 +44,18 @@ Updates a Load Balancer. You can update a Load Balancer’s name
 HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(123456789);
 
 // Change name
-loadBalancer .Name = "New Name";
+loadBalancer.Name = "New Name";
 
 // Update
 loadBalancer = await HetznerDotNet.Api.LoadBalancer.Update(loadBalancer);
+```
+
+## Delete a Load Balancer
+Deletes a Load Balancer.
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(123456789);
+
+// Delete
+await HetznerDotNet.Api.LoadBalancer.Delete(loadBalancer);
 ```
