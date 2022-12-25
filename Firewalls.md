@@ -119,7 +119,7 @@ This function assigns a firewall to a server
 // Get firewall
 HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647249);
 
-// ServID to which the firewall is to be assigned
+// ServerID to which the firewall is to be assigned
 long serverId = 26839334;
 
 // Apply to resources
@@ -132,7 +132,7 @@ This function will dissociate a firewall from a server
 // Get firewall
 HetznerDotNet.Api.Firewall firewall = await HetznerDotNet.Api.Firewall.Get(647249);
 
-// ServID to which the firewall is to be assigned
+// ServerID to which the firewall is to be unassigned
 long serverId = 26839334;
 
 // Apply to resources
