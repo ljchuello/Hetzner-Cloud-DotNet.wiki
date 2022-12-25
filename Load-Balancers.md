@@ -9,7 +9,7 @@ List<HetznerDotNet.Api.LoadBalancer> listLoadBalancer = await HetznerDotNet.Api.
 Gets a specific Load Balancer object.
 ```csharp
 // Load Balancer Id
-long loadBalancerId = 123456789;
+long loadBalancerId = 999064;
 
 // Get a Load Balancer
 HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(loadBalancerId);
@@ -41,7 +41,7 @@ HetznerDotNet.Api.LoadBalancer loadBalancerAdd = await HetznerDotNet.Api.LoadBal
 Updates a Load Balancer. You can update a Load Balancer’s name
 ```csharp
 // Get Load Balancer
-HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(123456789);
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
 
 // Change name
 loadBalancer.Name = "New Name";
@@ -54,8 +54,39 @@ loadBalancer = await HetznerDotNet.Api.LoadBalancer.Update(loadBalancer);
 Deletes a Load Balancer.
 ```csharp
 // Get Load Balancer
-HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(123456789);
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
 
 // Delete
 await HetznerDotNet.Api.LoadBalancer.Delete(loadBalancer);
+```
+
+## Network | Attach to network
+Associate a private network with a load balancer
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
+
+// Get NetworkID
+long networkID = 2336180;
+
+// Associate
+await HetznerDotNet.Api.LoadBalancer.Network.AttachToNetwork(loadBalancer, networkID);
+
+// Associate | Optionally we can specify the private IP address that we want to assign
+await HetznerDotNet.Api.LoadBalancer.Network.AttachToNetwork(loadBalancer, networkID, "192.168.12.125");
+```
+
+## Network | Detach from network
+Disassociate a private network from a load balancer
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
+
+// Get NetworkID
+long networkID = 2336180;
+
+// Disassociate
+await HetznerDotNet.Api.LoadBalancer.Network.DetachFromNetwork(loadBalancer, networkID);
 ```
