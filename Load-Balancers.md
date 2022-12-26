@@ -90,3 +90,45 @@ long networkID = 2336180;
 // Disassociate
 await HetznerDotNet.Api.LoadBalancer.Network.DetachFromNetwork(loadBalancer, networkID);
 ```
+
+## Service | Add
+
+Function that allows adding services or listening ports, where the Load Balancer will distribute among all the servers.
+
+In this example we will create a service that listens on port 80 from the Internet and then the load balancer distributes the traffic among all the servers but redirecting the request to port 8080 of the servers.
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
+
+// Protocol, can be http, tcp or udp.
+string protocol = "http"; 
+
+// It is the port of entry from the internet to the load balancer
+int origin = 80;
+
+// It is the destination port, this will be sent from the load balancer to the servers
+int destiny = 8080;
+
+// Add
+await HetznerDotNet.Api.LoadBalancer.Service.Add(loadBalancer, protocol, origin, destiny);
+```
+
+In this example we will create a service where the load balancer listens to port 22, and the load balancer distributes the traffic to the servers through the same port 22 (without redirecting).
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
+
+// Protocol, can be http, tcp or udp.
+string protocol = "tcp"; 
+
+// It is the port of entry from the internet to the load balancer
+int origin = 22;
+
+// It is the destination port, this will be sent from the load balancer to the servers
+int destiny = 22;
+
+// Add
+await HetznerDotNet.Api.LoadBalancer.Service.Add(loadBalancer, protocol, origin, destiny);
+```
