@@ -101,7 +101,7 @@ In this example we will create a service that listens on port 80 from the Intern
 // Get Load Balancer
 HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
 
-// Protocol, can be http, tcp or udp.
+// Protocol, can be http or tcp
 string protocol = "http"; 
 
 // It is the port of entry from the internet to the load balancer
@@ -120,7 +120,7 @@ In this example we will create a service where the load balancer listens to port
 // Get Load Balancer
 HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(999064);
 
-// Protocol, can be http, tcp or udp.
+// Protocol, can be http or tcp
 string protocol = "tcp"; 
 
 // It is the port of entry from the internet to the load balancer
