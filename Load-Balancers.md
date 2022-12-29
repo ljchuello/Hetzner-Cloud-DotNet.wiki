@@ -132,3 +132,22 @@ int destiny = 22;
 // Add
 await HetznerDotNet.Api.LoadBalancer.Service.Add(loadBalancer, protocol, origin, destiny);
 ```
+
+## Service | Remove
+
+In this example, we will see how to remove a listener from the load balancer.
+
+In this case, we will assume that we have a service that listens from port 80 and redirects to port 8080, and this will be the one that we remove from the load balancer.
+
+```csharp
+// Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(1003874);
+
+// Set port to remove
+int port = 80;
+
+// Remove Service
+await HetznerDotNet.Api.LoadBalancer.Service.Remove(loadBalancer, port);
+```
+
+NOTE: To remove the service, only the listening port must be specified. Although the service has a forwarding port, it is not necessary to specify it.
