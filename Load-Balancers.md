@@ -140,7 +140,7 @@ In this example, we will see how to remove a listener from the load balancer.
 In this case, we will assume that we have a service that listens from port 80 and redirects to port 8080, and this will be the one that we remove from the load balancer.
 
 ```csharp
-// Load Balancer
+// Get Load Balancer
 HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(1003874);
 
 // Set port to remove
@@ -151,3 +151,33 @@ await HetznerDotNet.Api.LoadBalancer.Service.Remove(loadBalancer, port);
 ```
 
 NOTE: To remove the service, only the listening port must be specified. Although the service has a forwarding port, it is not necessary to specify it.
+
+## Target | Add
+
+The targets are the servers to which the load balancer will distribute the traffic.
+
+Example of how to add a target
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(1005098);
+
+// Server Id (target)
+long serverId = 26996939;
+
+// Remove Service
+await HetznerDotNet.Api.LoadBalancer.Target.Add(loadBalancer, serverId);
+```
+
+In case of using a private network, we can specify that the target uses the private IP instead of the public IP. If not specified, it will be associated with the public IP address.
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(1005098);
+
+// Server Id (target)
+long serverId = 26996939;
+
+// Remove Service
+await HetznerDotNet.Api.LoadBalancer.Target.Add(loadBalancer, serverId, true);
+```
