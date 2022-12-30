@@ -165,7 +165,7 @@ HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalanc
 // Server Id (target)
 long serverId = 26996939;
 
-// Remove Service
+// Add target
 await HetznerDotNet.Api.LoadBalancer.Target.Add(loadBalancer, serverId);
 ```
 
@@ -178,6 +178,21 @@ HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalanc
 // Server Id (target)
 long serverId = 26996939;
 
-// Remove Service
+// Add Target
 await HetznerDotNet.Api.LoadBalancer.Target.Add(loadBalancer, serverId, true);
+```
+
+## Target | Remove
+
+To remove a target, you must specify the load balancer and the Server ID that you want to remove as a target.
+
+```csharp
+// Get Load Balancer
+HetznerDotNet.Api.LoadBalancer loadBalancer = await HetznerDotNet.Api.LoadBalancer.Get(1005098);
+
+// Server Id (target)
+long serverId = 26996939;
+
+// Remove target
+await HetznerDotNet.Api.LoadBalancer.Target.Remove(loadBalancer, serverId);
 ```
