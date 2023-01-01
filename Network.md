@@ -53,3 +53,27 @@ HetznerDotNet.Api.Network network = await HetznerDotNet.Api.Network.Get(1);
 // Delete
 await HetznerDotNet.Api.Network.Delete(network);
 ```
+
+## Subnet | Create
+```csharp
+// new range
+string range = "192.168.32.0/20";
+
+// zone
+string networkZone = "us-east";
+
+// Create Subnet
+await HetznerDotNet.Api.Network.SubnetCreate(network, range, networkZone);
+```
+
+## Subnet | Delete
+```csharp
+// Get
+HetznerDotNet.Api.Network network = await HetznerDotNet.Api.Network.Get(2357340);
+
+// range
+string range = "192.168.32.0/20";
+
+// Create Subnet
+await HetznerDotNet.Api.Network.SubnetDelete(network, range);
+```
