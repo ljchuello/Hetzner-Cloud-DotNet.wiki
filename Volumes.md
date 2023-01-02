@@ -100,3 +100,19 @@ HetznerDotNet.Api.Volume volume = await HetznerDotNet.Api.Volume.Get(volumeId);
 // Detach
 await HetznerDotNet.Api.Volume.Action.Detach(volume);
 ```
+
+## Resize Volume
+Changes the size of a Volume. Note that downsizing a Volume is not possible.
+```csharp
+// Set ID
+long volumeId = 26176307;
+
+// Get
+HetznerDotNet.Api.Volume volume = await HetznerDotNet.Api.Volume.Get(volumeId);
+
+// new size
+int newSize = 480;
+
+// Action
+await HetznerDotNet.Api.Volume.Action.Resize(volume, newSize);
+```
