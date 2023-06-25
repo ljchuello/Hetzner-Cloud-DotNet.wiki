@@ -56,7 +56,7 @@ HetznerDotNet.Api.Server server = await HetznerDotNet.Api.Server.Create(
     listSshId, // List ssh
     location.Id, // Server location
     image.Id, // Image of the operating system to mount
-    serverType.id, // server size id
+    serverType.Id, // server size id
     enableIpv4: ip4, // Enable ipv4
     enableIpv6: ip6, // Enable ipv6
     cloudConfig: sb.ToString()); // Config to autostart
